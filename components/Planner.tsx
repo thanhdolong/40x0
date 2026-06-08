@@ -61,20 +61,34 @@ function Ladder({
         return (
           <div
             key={i}
-            className={`flex items-center justify-between rounded-lg px-4 py-2.5 text-sm tabular-nums ${
+            className={`flex items-center justify-between gap-4 rounded-lg px-4 py-2.5 text-sm tabular-nums ${
               isTop ? "bg-acid/10 ring-1 ring-acid/40" : "bg-ink/50"
             }`}
           >
-            <span className="text-bone-dim">
-              Set {i + 1}
-              {isTop && <span className="ml-2 text-acid">Top set</span>}
-              {i === 0 && sets.length > 1 && (
-                <span className="ml-2 text-bone-dim/60">Start</span>
+            <span className="flex items-center gap-2.5">
+              <span className="text-bone-dim">Set {i + 1}</span>
+              {isTop ? (
+                <span className="rounded bg-acid/15 px-1.5 py-0.5 text-[0.65rem] uppercase tracking-wider text-acid">
+                  Top set
+                </span>
+              ) : (
+                i === 0 &&
+                sets.length > 1 && (
+                  <span className="text-[0.65rem] uppercase tracking-wider text-bone-dim/50">
+                    Start
+                  </span>
+                )
               )}
             </span>
-            <span className="text-bone-dim">×{topReps}</span>
-            <span className={isTop ? "font-medium text-acid" : "text-bone"}>
-              {fmt(w)} {unit}
+            <span className="flex items-baseline gap-4">
+              <span className="text-bone-dim/60">×{topReps}</span>
+              <span
+                className={`w-[5.5rem] text-right ${
+                  isTop ? "font-medium text-acid" : "text-bone"
+                }`}
+              >
+                {fmt(w)} {unit}
+              </span>
             </span>
           </div>
         );
@@ -108,12 +122,14 @@ function WarmUp({
           {sets.map((s) => (
             <div
               key={s.setNum}
-              className="flex items-center justify-between text-sm tabular-nums text-bone-dim"
+              className="flex items-center justify-between gap-4 text-sm tabular-nums text-bone-dim"
             >
               <span>Warm-up {s.setNum}</span>
-              <span>×{s.reps}</span>
-              <span className="text-bone">
-                {fmt(s.weight)} {unit}
+              <span className="flex items-baseline gap-4">
+                <span className="text-bone-dim/60">×{s.reps}</span>
+                <span className="w-[5.5rem] text-right text-bone">
+                  {fmt(s.weight)} {unit}
+                </span>
               </span>
             </div>
           ))}
